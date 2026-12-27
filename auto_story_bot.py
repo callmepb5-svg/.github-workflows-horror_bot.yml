@@ -29,7 +29,7 @@ def create_video():
     # 2. Animate scene.jpg into a 9:16 vertical video using FFmpeg zoompan
     subprocess.run([
         "ffmpeg", "-y",
-        "-loop", "1", "-i", "scene.jpg",
+        "-loop", "1", "-i", "scene.png",
         "-i", "voice.mp3",
         "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(zoom+0.001,1.15)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920",
         "-c:v", "libx264", "-tune", "stillimage",
